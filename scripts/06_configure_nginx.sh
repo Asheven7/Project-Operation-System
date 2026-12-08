@@ -8,6 +8,8 @@ trap 'echo "[ERROR] $0 baris $LINENO: $BASH_COMMAND" >&2' ERR
 
 sudo rm -f /etc/nginx/sites-enabled/default
 
+# Sengaja pakai kutip tunggal: envsubst butuh nama variabel literal
+# shellcheck disable=SC2016
 envsubst '${APP_PORT} ${DOMAIN_NAME}' < configs/nginx.conf.template \
   | sudo tee /etc/nginx/conf.d/webapp.conf >/dev/null
 
