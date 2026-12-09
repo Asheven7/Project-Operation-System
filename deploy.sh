@@ -66,16 +66,19 @@ export OS_ID
 
 echo "[INFO] Distro terdeteksi: ${OS_ID}"
 
-
 for step in scripts/01_setup_users.sh scripts/02_install_deps.sh \
             scripts/03_configure_sec.sh scripts/04_setup_database.sh \
-            scripts/05_deploy_app.sh scripts/06_configure_nginx.sh; do
-
+            scripts/05_deploy_app.sh scripts/06_configure_nginx.sh \
+            scripts/07_network_isolation.sh scripts/08_setup_fim.sh \
+            scripts/09_setup_logging.sh; do
+  if [ ! -f "$step" ]; then
+    echo "[ERROR] Modul ${step} tidak ditemukan!" >&2
+    exit 1
+  fi
   echo "[STEP] Menjalankan ${step}"
-
   bash "$step"
-
 done
+
 
 echo "[SUCCESS] Deployment selesai. Uji dengan: bash tests/health_check.sh"
 
