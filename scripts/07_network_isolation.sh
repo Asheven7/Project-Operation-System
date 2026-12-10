@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -euo pipefail
+nano +61 scripts/07_network_isolation.shset -euo pipefail
 IFS=$'\n\t'
 trap 'echo "[ERROR] $0 baris $LINENO: $BASH_COMMAND" >&2' ERR
 
@@ -58,7 +58,13 @@ if [ -d /etc/ssh/sshd_config.d ] && [ -x /usr/sbin/sshd ]; then
   if [ -s "$AUTH_KEYS" ]; then
     sudo install -m 0644 configs/sshd_hardening.conf "$SSHD_DROPIN"
     sudo sshd -t
-    sudo systemctl reload ssh || sudo systemctl reload sshd
+        if systemctl is-active --quiet ssh; then
+      sudo systemctl reload ssh
+    elif systemctl is-active --quiet sshd; then
+      sudo systemctl reload sshd
+    else
+      echo "[INFO] Service SSH tidak aktif: konfigurasi berlaku saat SSH dinyalakan."
+    fi
     echo "[SUCCESS] SSH key-only aktif."
   else
     echo "[WARN] authorized_keys kosong: SSH key-only dilewati agar tidak terkunci." >&2
