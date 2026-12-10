@@ -1,0 +1,9 @@
+[Unit]
+Description=Jalankan File Integrity Check setiap jam
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+
+[Install]
+WantedBy=timers.target
