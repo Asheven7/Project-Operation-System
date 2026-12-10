@@ -56,6 +56,11 @@ sudo rm -f "$DUMMY"
 
 echo "[CHAOS 3] Kill paksa webapp.service"
 OLD_PID=$(systemctl show -p MainPID --value webapp.service)
+if [ -z "$OLD_PID" ] || [ "$OLD_PID" = "0" ]; then
+  fail_msg "webapp.service tidak berjalan (MainPID=0), skenario 3 dibatalkan"
+  echo "Ringkasan chaos test: ${fail} skenario gagal"
+  exit 1
+fi
 START=$(date +%s)
 sudo kill -9 "$OLD_PID"
 sleep 1
