@@ -1,0 +1,20 @@
+/var/log/webapp/*.log {
+    su webapp webapp
+    daily
+    missingok
+    rotate 30
+    compress
+    delaycompress
+    notifempty
+    create 0640 webapp webapp
+}
+
+/var/log/fim_alert.log {
+    daily
+    missingok
+    rotate 30
+    compress
+    delaycompress
+    notifempty
+    create 0600 root root
+}
