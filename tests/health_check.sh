@@ -33,7 +33,7 @@ swap_ok() {
   [ "${used:-0}" -lt 500000 ]
 }
 ssh_keyonly() {
-  [ ! -x /usr/sbin/sshd ] || sudo sshd -T | grep -q "^passwordauthentication no"
+  [ ! -x /usr/sbin/sshd ] || [ "$(sudo sshd -T | awk '/^passwordauthentication/{print $2}')" = "no" ]
 }
 fim_ok() { sudo /usr/local/bin/check_integrity.sh; }
 friendly_error() { ! curl -s "${URL}/nonexistent" | grep -qi traceback; }
