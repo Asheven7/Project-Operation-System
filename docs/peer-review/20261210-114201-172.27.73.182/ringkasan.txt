@@ -1,0 +1,17 @@
+Target: 172.27.73.182
+--- Port terbuka ---
+22/tcp  open  ssh         OpenSSH 8.9p1 Ubuntu 3ubuntu0.18 (Ubuntu Linux; protocol 2.0)
+80/tcp  open  http        nginx
+139/tcp open  netbios-ssn Samba smbd 4.6.2
+445/tcp open  netbios-ssn Samba smbd 4.6.2
+--- Metrik ApacheBench ---
+Failed requests:        32
+Requests per second:    79.11 [#/sec] (mean)
+Time per request:       1264.002 [ms] (mean)
+Time per request:       12.640 [ms] (mean, across all concurrent requests)
+  50%     17
+  95%   1036
+  99%  16622
+--- Penilaian otomatis ---
+LULUS: port 3306, 5432, dan 8000 tidak terlihat
+TEMUAN: terdapat failed requests
