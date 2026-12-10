@@ -12,8 +12,8 @@ case "$OS_ID" in
     ;;
   ubuntu|debian)
     echo "[INFO] Instalasi paket pada keluarga Debian/Ubuntu..."
-    sudo apt-get update -y
-    sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y \
+    sudo apt-get -o DPkg::Lock::Timeout=120 update -y
+    sudo env DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=120 install -y \
       nginx mariadb-server python3 python3-pip gettext-base ufw openssh-server
     ;;
   *)
