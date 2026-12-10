@@ -1,0 +1,18 @@
+Target: 127.0.0.1
+--- Port terbuka ---
+80/tcp   open  http        nginx
+139/tcp  open  netbios-ssn Samba smbd 4.6.2
+445/tcp  open  netbios-ssn Samba smbd 4.6.2
+3306/tcp open  mysql       MySQL 5.5.5-10.6.23-MariaDB-0ubuntu0.22.04.1
+8000/tcp open  http        BaseHTTPServer 0.6 (Python 3.10.12)
+--- Metrik ApacheBench ---
+Failed requests:        7
+Requests per second:    80.16 [#/sec] (mean)
+Time per request:       1247.464 [ms] (mean)
+Time per request:       12.475 [ms] (mean, across all concurrent requests)
+  50%      5
+  95%      9
+  99%   7432
+--- Penilaian otomatis ---
+CRITICAL/HIGH: port database atau backend terbuka ke publik
+TEMUAN: terdapat failed requests

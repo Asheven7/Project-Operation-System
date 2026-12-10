@@ -14,7 +14,7 @@ case "$OS_ID" in
     echo "[INFO] Instalasi paket pada keluarga Debian/Ubuntu..."
     sudo apt-get update -y
     sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y \
-      nginx mariadb-server python3 python3-pip gettext-base ufw
+      nginx mariadb-server python3 python3-pip gettext-base ufw openssh-server
     ;;
   *)
     echo "[ERROR] Distro ${OS_ID} belum didukung!" >&2

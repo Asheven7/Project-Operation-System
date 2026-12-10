@@ -1,0 +1,16 @@
+Target: 172.27.73.182
+--- Port terbuka ---
+80/tcp  open  http        nginx
+139/tcp open  netbios-ssn Samba smbd 4.6.2
+445/tcp open  netbios-ssn Samba smbd 4.6.2
+--- Metrik ApacheBench ---
+Failed requests:        32
+Requests per second:    173.06 [#/sec] (mean)
+Time per request:       577.837 [ms] (mean)
+Time per request:       5.778 [ms] (mean, across all concurrent requests)
+  50%      4
+  95%     13
+  99%   5029
+--- Penilaian otomatis ---
+LULUS: port 3306, 5432, dan 8000 tidak terlihat
+TEMUAN: terdapat failed requests

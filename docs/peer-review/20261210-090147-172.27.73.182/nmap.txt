@@ -1,0 +1,13 @@
+# Nmap 7.80 scan initiated Thu Dec 10 09:01:47 2026 as: nmap -p- -sV -T4 -oN docs/peer-review/20261210-090147-172.27.73.182/nmap.txt 172.27.73.182
+Nmap scan report for 172.27.73.182
+Host is up (0.000062s latency).
+Not shown: 65531 closed ports
+PORT    STATE SERVICE     VERSION
+22/tcp  open  ssh         OpenSSH 8.9p1 Ubuntu 3ubuntu0.18 (Ubuntu Linux; protocol 2.0)
+80/tcp  open  http        nginx
+139/tcp open  netbios-ssn Samba smbd 4.6.2
+445/tcp open  netbios-ssn Samba smbd 4.6.2
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Thu Dec 10 09:02:00 2026 -- 1 IP address (1 host up) scanned in 12.93 seconds
