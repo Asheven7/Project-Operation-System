@@ -10,6 +10,7 @@
 }
 
 /var/log/fim_alert.log {
+    su root root
     daily
     missingok
     rotate 30

@@ -49,5 +49,3 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     HTTPServer(("127.0.0.1", PORT), Handler).serve_forever()
-EOF
-python3 -m py_compile app/app.py && rm -rf app/__pycache__
