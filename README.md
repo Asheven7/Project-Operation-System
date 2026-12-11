@@ -16,3 +16,24 @@ Arsitektur Nginx -> Backend (systemd) -> MariaDB, dipasang otomatis oleh deploy.
 - Pengujian: tests/health_check.sh, tests/chaos_test.sh, tests/peer_audit.sh.
 
 - Laporan peer review ada di docs/peer-review/.
+
+
+## Final: Clean VM Replication
+
+
+Pada VM Ubuntu 24.04 yang masih kosong:
+
+
+    git clone https://github.com/Asheven7/Project-Operation-System.git /tmp/tbp-deploy
+
+    cd /tmp/tbp-deploy
+
+    sudo ./scripts/deploy_all.sh --env=production
+
+    ./tests/verify_health.sh --full
+
+
+Kriteria: tanpa prompt, exit code 0, durasi kurang dari 5 menit.
+
+Dokumentasi operasional lengkap ada di RUNBOOK.md.
+
