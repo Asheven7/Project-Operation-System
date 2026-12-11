@@ -1,0 +1,8 @@
+[Unit]
+Description=Backup harian database webapp (GPG AES-256)
+After=mariadb.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/webapp/backup.env
+ExecStart=/usr/local/sbin/webapp-backup.sh
