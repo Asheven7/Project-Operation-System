@@ -1,0 +1,28 @@
+[1/5] Memulai beban ApacheBench di latar belakang (20000 request, concurrency 50)
+[2/5] Penguji mematikan paksa backend
+[3/5] Menunggu pemulihan layanan
+MTTR: 1475 ms (PID lama 9552, PID baru 19106)
+[4/5] Bukti auto-restart dan audit trail
+● webapp.service - Enterprise Multi-Tier Backend Application Service
+     Loaded: loaded (/etc/systemd/system/webapp.service; enabled; vendor preset: enabled)
+     Active: active (running) since Fri 2026-12-11 09:32:39 +07; 316ms ago
+   Main PID: 19106 (python3)
+      Tasks: 7 (limit: 4540)
+     Memory: 10.0M
+        CPU: 364ms
+     CGroup: /system.slice/webapp.service
+             └─19106 /usr/bin/python3 /var/www/webapp/app.py
+
+Dec 11 09:32:39 DESKTOP-S11O1AT systemd[1]: Started Enterprise Multi-Tier Backend Application Service.
+Dec 11 09:32:38 DESKTOP-S11O1AT systemd[1]: webapp.service: Main process exited, code=killed, status=9/KILL
+Dec 11 09:32:38 DESKTOP-S11O1AT systemd[1]: webapp.service: Failed with result 'signal'.
+Dec 11 09:32:38 DESKTOP-S11O1AT systemd[1]: webapp.service: Consumed 39.284s CPU time.
+Dec 11 09:32:39 DESKTOP-S11O1AT systemd[1]: webapp.service: Scheduled restart job, restart counter is at 3.
+Dec 11 09:32:39 DESKTOP-S11O1AT systemd[1]: Stopped Enterprise Multi-Tier Backend Application Service.
+[5/5] Menunggu ApacheBench selesai
+Failed requests:        9248
+Non-2xx responses:      9248
+Requests per second:    292.26 [#/sec] (mean)
+Time per request:       171.078 [ms] (mean)
+Time per request:       3.422 [ms] (mean, across all concurrent requests)
+[PASS] MTTR kurang dari 2 detik
